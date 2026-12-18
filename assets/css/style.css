@@ -289,3 +289,16 @@ p { margin: 0; text-wrap: pretty; }
   .js .hero-photo img, .js .hero-body > * { animation: none; }
   .head, .dock, .btn { transition: none; }
 }
+
+/* 자주 묻는 질문 */
+.faq-wrap { display: grid; gap: clamp(32px, 5vw, 80px); }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { font-family: var(--f-sans); font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--text); }
+.faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; color: var(--text-3); transition: transform .3s var(--ease); }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.faq-item p { margin: 0 0 22px; max-width: 38em; color: var(--text-2); }
+@media (min-width: 900px) { .faq-wrap { grid-template-columns: 1fr 1.6fr; align-items: start; } }
